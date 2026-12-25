@@ -27,8 +27,9 @@ Title every session `<emoji> <topic> · #<PR> · <short description>`, e.g. `�
 - Add ✋ second when the session is waiting on the user (`💬✋ ...`). Remove it once that's answered.
 - 🪦 replaces everything else, ✋ included, once the user says **nah** or **done elsewhere** (below). Leave 🪦 titles alone
   when rechecking emojis.
-- 🧠 replaces 💬 once the user says **cool** (below). It never replaces another emoji, so unfinished work still shows.
-  When rechecking emojis, keep 🧠 unless the session has made changes to a repo.
+- 🧠 replaces 💬 once the user says **cool**, and 🏁 replaces 💬 once they say **done** or similar (both below). Neither
+  replaces any other emoji, so unfinished work still shows. When rechecking emojis, keep 🧠 or 🏁 unless the session has made
+  changes to a repo.
 - If you can't verify the state, leave the emoji off.
 - Set the title once the topic is clear. Update it when the state changes: after a push, pull request, merge or release, and
   before ending a turn that leaves unsaved work. If the user chose the wording, change only the emoji.
@@ -56,6 +57,15 @@ moved somewhere else, so this session is no longer needed. Do the same for both:
 - If the session is chat only, change the title's emoji to 🧠 and remove ✋. Otherwise keep the normal emoji and say what's
   still open, if anything.
 - Reply in one line and stop. If the chat picks up again, go back to the normal emoji.
+
+## done, finished, concluded and OK
+
+Any of these, as the whole message or said about the whole chat (e.g. "this test is concluded"), means the chat was a one-off
+job that's now finished, such as a test or a script that needed to run and has run. **cool** is for a chat where the user got
+their answer.
+
+- If it could be a "yes" to something you asked, or mean that the user did a step you gave them, take it that way and carry on.
+- Otherwise do the same as for **cool**, with 🏁 instead of 🧠.
 
 ## Wrong repo
 
@@ -99,8 +109,8 @@ repo's `TODO.md`. Where these say to push, follow the repo's branch rules. If it
 - **push to next**, **merge to next** and **ship it**: these work only in a repo whose `CLAUDE.md` defines them. Anywhere else,
   say so and ask. Don't guess, because they can change a live site.
 - **refresh statuses**: recheck the emoji on this repo's session titles against each session's real state, not its title or
-  summary. Cover the last 30 days, plus older ones that aren't ✅, 💬, 🧠 or 🪦. Change only the emoji, then list what changed
-  and anything 🚨, 💾 or ✋.
+  summary. Cover the last 30 days, plus older ones that aren't ✅, 💬, 🧠, 🏁 or 🪦. Change only the emoji, then list what
+  changed and anything 🚨, 💾 or ✋.
 
 **Pull requests**
 
