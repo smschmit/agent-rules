@@ -13,6 +13,7 @@ Title every session `<emoji> <topic> · #<PR> · <short description>`, e.g. `�
 
 - **Codex: start every title with `</>`**, before the emoji, e.g. `</> 👀 MyApp · #42 · Search filters`, so Codex threads stand
   out from Claude's in the sidebar. Everything else is the same. Claude never uses `</>`.
+- Always show proposed changes and wait for the user's approval before a bulk rename. During a pending migration leave existing titles unchanged until approved. Hourly updates after approval may change only source and status markers.
 - **The topic is what the work is about, not the attached repo.** Use a repo's name only when the work is about that repo.
   Otherwise use an area, e.g. `Claude setup`, `Notion`, `Personal`.
 - Leave out the number if there's no pull request. If there are several, put the newest first (`#43 #42`).
@@ -35,8 +36,8 @@ Title every session `<emoji> <topic> · #<PR> · <short description>`, e.g. `�
 - If you can't verify the state, leave the emoji off.
 - Set the title once the topic is clear. Update it when the state changes: after a push, pull request, merge or release, and
   before ending a turn that leaves unsaved work. If the user chose the wording, change only the emoji.
-- Claude: use the claude-code-remote `set_session_title` tool. Codex: rename the thread if you have a tool for it. Without a
-  tool, end your reply with `Suggested title: ...` whenever the title should change.
+- Claude: use the claude-code-remote `set_session_title` tool. Codex: if you can’t find another way to rename the thread,
+  use `set_thread_title`. If no title tool is available, end your reply with `Suggested title: ...` whenever the title should change.
 
 ## nah and done elsewhere
 
@@ -86,6 +87,7 @@ repo's `TODO.md`. Where these say to push, follow the repo's branch rules. If it
 
 **Anywhere**
 
+- **update my rules**: run `git -C ~/agent-rules pull` and tell the user whether anything changed. If the pull fails, explain why. Never overwrite local changes.
 - **concat**: show the full, final text of what we've been writing in one copyable block, with all edits applied. No
   commentary inside the block.
 - **steps**: give numbered step-by-step instructions, with the exact URL for each page or setting and the buttons to click.
