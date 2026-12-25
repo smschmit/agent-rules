@@ -25,7 +25,9 @@ Title every session `<emoji> <topic> · #<PR> · <short description>`, e.g. `�
   - 💬 Chat only, no changes to a repo
 - 🔬 replaces these for recurring research runs, unless 🚨 applies.
 - Add ✋ second when the session is waiting on the user (`💬✋ ...`). Remove it once that's answered.
-- 🪦 replaces everything else, ✋ included, once the user says **nah** or **done elsewhere** (below). Leave 🪦 titles alone
+- Add 🌙 second, in place of ✋, when the user is stopping for now and will resume tomorrow (`💾🌙 ...`). Remove it at their next
+  message in the session, and put ✋ back if the session is still waiting on them. Keep it when rechecking emojis, however old.
+- 🪦 replaces everything else, ✋ and 🌙 included, once the user says **nah** or **done elsewhere** (below). Leave 🪦 titles alone
   when rechecking emojis.
 - 🧠 replaces 💬 once the user says **cool**, and 🏁 replaces 💬 once they say **done** or similar (both below). Neither
   replaces any other emoji, so unfinished work still shows. When rechecking emojis, keep 🧠 or 🏁 unless the session has made
@@ -54,7 +56,7 @@ moved somewhere else, so this session is no longer needed. Do the same for both:
 **cool**, as the whole message, means the user got what they needed and the chat is over.
 
 - If "cool" could be a "yes" to something you asked, check in one line before closing.
-- If the session is chat only, change the title's emoji to 🧠 and remove ✋. Otherwise keep the normal emoji and say what's
+- If the session is chat only, change the title's emoji to 🧠 and remove ✋ or 🌙. Otherwise keep the normal emoji and say what's
   still open, if anything.
 - Reply in one line and stop. If the chat picks up again, go back to the normal emoji.
 
@@ -89,6 +91,9 @@ repo's `TODO.md`. Where these say to push, follow the repo's branch rules. If it
 - **steps**: give numbered step-by-step instructions, with the exact URL for each page or setting and the buttons to click.
 - **mock**, **mocks** and **mockup**: show images of the proposed changes before building them.
 - **handoff**: write a prompt that lets a new chat do this task without seeing this one.
+- **tomorrow** (or "will resume tomorrow"): the user is stopping for now. If there's unsaved work, do **park it**. Add 🌙 to the
+  title, reply in one line with where things stand and what's next, and stop. If it could be the answer to something you asked,
+  take it as the answer.
 
 **To do list**
 
@@ -110,7 +115,7 @@ repo's `TODO.md`. Where these say to push, follow the repo's branch rules. If it
   say so and ask. Don't guess, because they can change a live site.
 - **refresh statuses**: recheck the emoji on this repo's session titles against each session's real state, not its title or
   summary. Cover the last 30 days, plus older ones that aren't ✅, 💬, 🧠, 🏁 or 🪦. Change only the emoji, then list what
-  changed and anything 🚨, 💾 or ✋.
+  changed and anything 🚨, 💾, ✋ or 🌙.
 
 **Pull requests**
 
