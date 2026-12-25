@@ -28,11 +28,14 @@ Title every session `<emoji> <topic> · #<PR> · <short description>`, e.g. `�
 - Add ✋ second when the session is waiting on the user (`💬✋ ...`). Remove it once that's answered.
 - Add 🌙 second, in place of ✋, when the user is stopping for now and will resume tomorrow (`💾🌙 ...`). Remove it at their next
   message in the session, and put ✋ back if the session is still waiting on them. Keep it when rechecking emojis, however old.
-- 🪦 replaces everything else, ✋ and 🌙 included, once the user says **nah** or **done elsewhere** (below). Leave 🪦 titles alone
-  when rechecking emojis.
+- 🪦 replaces everything else except ⭐, ✋ and 🌙 included, once the user says **nah** or **done elsewhere** (below). Leave 🪦
+  titles alone when rechecking emojis.
 - 🧠 replaces 💬 once the user says **cool**, and 🏁 replaces 💬 once they say **done** or similar (both below). Neither
   replaces any other emoji, so unfinished work still shows. When rechecking emojis, keep 🧠 or 🏁 unless the session has made
   changes to a repo.
+- ⭐ goes in front of the other emojis once the user says **star this chat** (`⭐ 👀 MyApp ...`; Codex: `</> ⭐ 👀 MyApp ...`). It
+  marks a chat they want to find again and says nothing about the work, so every other emoji rule still applies after it. Keep it
+  through every title change, 🪦, 🧠 and 🏁 included, until they say **unstar this chat**.
 - If you can't verify the state, leave the emoji off.
 - Set the title once the topic is clear. Update it when the state changes: after a push, pull request, merge or release, and
   before ending a turn that leaves unsaved work. If the user chose the wording, change only the emoji.
@@ -93,6 +96,8 @@ repo's `TODO.md`. Where these say to push, follow the repo's branch rules. If it
 - **steps**: give numbered step-by-step instructions, with the exact URL for each page or setting and the buttons to click.
 - **mock**, **mocks** and **mockup**: show images of the proposed changes before building them.
 - **handoff**: write a prompt that lets a new chat do this task without seeing this one.
+- **star this chat**: add ⭐ to the front of this session's title, reply in one line, and carry on with any open work. **unstar
+  this chat** removes it.
 - **tomorrow** (or "will resume tomorrow"): the user is stopping for now. If there's unsaved work, do **park it**. Add 🌙 to the
   title, reply in one line with where things stand and what's next, and stop. If it could be the answer to something you asked,
   take it as the answer.
