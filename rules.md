@@ -34,8 +34,8 @@ Title every session `<emoji> <topic> · #<PR> · <short description>`, e.g. `�
 - If you can't verify the state, leave the emoji off.
 - Set the title once the topic is clear. Update it when the state changes: after a push, pull request, merge or release, and
   before ending a turn that leaves unsaved work. If the user chose the wording, change only the emoji.
-- Claude: use the claude-code-remote `set_session_title` tool. Codex: rename the thread if you have a tool for it. Without a
-  tool, end your reply with `Suggested title: ...` whenever the title should change.
+- Claude: use the claude-code-remote `set_session_title` tool. Codex: if you can’t find another way to rename the thread,
+  use `set_thread_title`. If no title tool is available, end your reply with `Suggested title: ...` whenever the title should change.
 
 ## nah and done elsewhere
 
