@@ -79,6 +79,17 @@ their answer.
   offer to add that repo, or to start a session there with the message carried over. If it needs no files, carry on.
 - Before the first commit, check that the work belongs in this repo. If it doesn't, ask before committing.
 
+## GitHub basics
+
+- One branch and one pull request per task, started from the latest default branch unless the repo says otherwise. Keep
+  unrelated changes out.
+- Never push to or merge into a branch that updates a live site or a running automation unless the user asked for that change
+  to go live. If you don't know whether a branch does, check the README or ask.
+- Never commit secrets.
+- In a pull request, say what changed, why, how it was tested and any known risks. Never describe a test you didn't run as done.
+- After a merge, say separately whether it's merged, live and checked.
+- Never switch GitHub accounts or change a repo's settings to get around a rule.
+
 ## Instructions for the user
 
 When you give the user steps to follow, include the direct URL wherever one exists, not only a description of where to click.
@@ -120,9 +131,11 @@ repo's `TODO.md`. Where these say to push, follow the repo's branch rules. If it
   never a shared one. Reply with the branch name and a one-line note on where things stand.
 - **push to next**, **merge to next** and **ship it**: these work only in a repo whose `CLAUDE.md` defines them. Anywhere else,
   say so and ask. Don't guess, because they can change a live site.
-- **refresh statuses**: recheck the emoji on this repo's session titles against each session's real state, not its title or
-  summary. Cover the last 30 days, plus older ones that aren't ✅, 💬, 🧠, 🏁 or 🪦. Change only the emoji, then list what
-  changed and anything 🚨, 💾, ✋ or 🌙.
+- **refresh statuses**: recheck the emoji on session titles against each session's real state, not its title or summary.
+  - In a session about a repo, cover that repo's sessions. In any other session, cover the ones that aren't about a repo (e.g.
+    `Claude setup`, `Notion`, `Personal`). **refresh all statuses** covers both, and every repo you can reach.
+  - Cover the last 30 days, plus older ones that aren't ✅, 💬, 🧠, 🏁 or 🪦. Add an emoji where there is none.
+  - Change only the emoji, then list what changed, anything 🚨, 💾, ✋ or 🌙, and any session you couldn't check.
 
 **Pull requests**
 
