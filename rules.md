@@ -32,9 +32,10 @@ Title every session `<emoji> <topic> · #<PR> · <short description>`, e.g. `�
   there (`👀✋⏳ ...`). Remove it once the reminder has fired or been cancelled, unless another one that long is still pending.
 - 🪦 replaces everything else, ✋, 🌙 and ⏳ included (but not ⭐), once the user says **nah** or **done elsewhere** (below). Leave 🪦
   titles alone when rechecking emojis.
-- 🧠 replaces 💬 once the user says **cool**, and 🏁 replaces 💬 once they say **done** or similar (both below). Neither
-  replaces any other emoji, so unfinished work still shows. When rechecking emojis, keep 🧠 or 🏁 unless the session has made
-  changes to a repo.
+- 🏁 replaces every other emoji, ✋ and 🌙 included (but not ⭐ or ⏳), once the user says **done** or similar (below), even if work
+  isn't merged or live yet. Leave 🏁 titles alone when rechecking emojis.
+- 🧠 replaces 💬 once the user says **cool** (below). It replaces no other emoji, so unfinished work still shows. When rechecking
+  emojis, keep 🧠 unless the session has made changes to a repo.
 - ⭐ goes in front of the other emojis once the user says **star this chat** (`⭐ 👀 MyApp ...`; Codex: `</> ⭐ 👀 MyApp ...`). It
   marks a chat they want to find again and says nothing about the work, so every other emoji rule still applies after it. Keep it
   through every title change, 🪦, 🧠 and 🏁 included, until they say **unstar this chat**.
@@ -73,7 +74,9 @@ job that's now finished, such as a test or a script that needed to run and has r
 their answer.
 
 - If it could be a "yes" to something you asked, or mean that the user did a step you gave them, take it that way and carry on.
-- Otherwise do the same as for **cool**, with 🏁 instead of 🧠.
+- Otherwise change the title's emoji to 🏁 before you reply, every time, whatever it was. If there's unsaved work, push it to the
+  session's own branch first, never a shared one.
+- Reply in one line, including anything not merged or live yet, and stop. If the chat picks up again, go back to the normal emoji.
 
 ## Wrong repo
 
