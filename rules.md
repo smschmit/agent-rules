@@ -28,7 +28,9 @@ Title every session `<emoji> <topic> · #<PR> · <short description>`, e.g. `�
 - Add ✋ second when the session is waiting on the user (`💬✋ ...`). Remove it once that's answered.
 - Add 🌙 second, in place of ✋, when the user is stopping for now and will resume tomorrow (`💾🌙 ...`). Remove it at their next
   message in the session, and put ✋ back if the session is still waiting on them. Keep it when rechecking emojis, however old.
-- 🪦 replaces everything else, ✋ and 🌙 included (but not ⭐), once the user says **nah** or **done elsewhere** (below). Leave 🪦
+- Add ⏳ when you set a reminder to check something more than 15 minutes from now (`👀⏳ ...`). It goes after ✋ or 🌙 if either is
+  there (`👀✋⏳ ...`). Remove it once the reminder has fired or been cancelled, unless another one that long is still pending.
+- 🪦 replaces everything else, ✋, 🌙 and ⏳ included (but not ⭐), once the user says **nah** or **done elsewhere** (below). Leave 🪦
   titles alone when rechecking emojis.
 - 🧠 replaces 💬 once the user says **cool**, and 🏁 replaces 💬 once they say **done** or similar (both below). Neither
   replaces any other emoji, so unfinished work still shows. When rechecking emojis, keep 🧠 or 🏁 unless the session has made
