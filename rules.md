@@ -1,5 +1,26 @@
 # Shared rules for Claude and Codex
 
+## TAG commands
+
+When a message begins with an intentional `tag` or `/tag` command, reread the current rules before acting.
+Commands are case-insensitive. Ignore ordinary uses of the word tag.
+
+- If the user supplied this file directly as the active rules, reread it. For repo-managed sessions, read
+  [rules.md on main](https://github.com/smschmit/agent-rules/blob/main/rules.md) or a freshly synced copy.
+  If the current rules are inaccessible or lack this section, stop and explain. Never guess from memory.
+- Plain `tag` works as a text instruction. The `/tag` spelling is for clients with a registered slash command.
+- Bare `tag` checks the current session and updates its title. `tag rules` summarizes the rules without renaming.
+- `tag refresh` means **refresh all statuses**. `tag audit` checks the same scope and reports proposed fixes and
+  uncertainties without changing anything.
+- Combine one work command, one chat command and a star command in any order, e.g. `tag staging done` or
+  `tag star done`. Preserve unspecified dimensions. For a chat-only status change, keep the work marker unless new evidence updates it. Ask before acting on conflicting or unknown commands.
+- Verify work against the actual changes, PRs and deployments. If a requested state conflicts with evidence or
+  can't be verified, explain and leave the title alone. Title commands only change titles. Never push, deploy, close a PR,
+  or schedule or cancel a reminder just to apply a tag.
+- For a successful single title change reply with the resulting title only. Report errors or ambiguity explicitly.
+
+## Scope
+
 These apply in every repo. A repo's own `CLAUDE.md` or `AGENTS.md` adds to them, and wins where they differ.
 
 - Edit the rules only in this file. Every environment downloads its copy from here.
@@ -9,37 +30,55 @@ These apply in every repo. A repo's own `CLAUDE.md` or `AGENTS.md` adds to them,
 
 ## Session titles
 
-Title every session `<emoji> <topic> · #<PR> · <short description>`, e.g. `👀 MyApp · #42 · Search filters`.
+Title every session `<markers> <topic> · #<PR> · <short description>`, e.g. `👀 MyApp · #42 · Search filters`.
 
 - **Codex: start every title with `</>`**, before the emoji, e.g. `</> 👀 MyApp · #42 · Search filters`, so Codex threads stand
   out from Claude's in the sidebar. Everything else is the same. Claude never uses `</>`.
-- Always show proposed changes and wait for the user's approval before a bulk rename. During a pending migration leave existing titles unchanged until approved. Hourly updates after approval may change only source and status markers. **refresh statuses** counts as approval, but only for changing emojis.
+- Always show proposed changes and wait for the user's approval before a bulk rename. During a pending migration leave existing titles unchanged until approved. Hourly updates after approval may change only source and status markers. **refresh statuses**, **refresh all statuses** or **tag refresh** count as approval, but only for changing emojis.
 - **The topic is what the work is about, not the attached repo.** Use a repo's name only when the work is about that repo.
   Otherwise use an area, e.g. `Claude setup`, `Notion`, `Personal`.
 - Leave out the number if there's no pull request. If there are several, put the newest first (`#43 #42`).
-- The emoji says where the work is. If more than one applies, use the first in this list:
-  - 🚨 Unsaved: uncommitted or unpushed changes, which can be lost
-  - 💾 Saved on a branch, no open pull request
-  - 👀 Pull request open
-  - 📦 Merged, not live yet
-  - ✅ Live, or merged where nothing gets deployed
-  - 💬 Chat only, no changes to a repo
-- 🔬 replaces these for recurring research runs, unless 🚨 applies.
-- Add ✋ second when the session is waiting on the user (`💬✋ ...`). Remove it once that's answered.
-- Add 🌙 second, in place of ✋, when the user is stopping for now and will resume tomorrow (`💾🌙 ...`). Remove it at their next
-  message in the session, and put ✋ back if the session is still waiting on them. Keep it when rechecking emojis, however old.
-- Add ⏳ when you set a reminder to check something more than 15 minutes from now (`👀⏳ ...`). It goes after ✋ or 🌙 if either is
-  there (`👀✋⏳ ...`). Remove it once the reminder has fired or been cancelled, unless another one that long is still pending.
-- 🪦 replaces everything else, ✋, 🌙 and ⏳ included (but not ⭐), once the user says **nah** or **done elsewhere** (below). Leave 🪦
-  titles alone when rechecking emojis.
-- 🏁 replaces every other emoji, ✋ and 🌙 included (but not ⭐ or ⏳), once the user says **done** or similar (below), even if work
-  isn't merged or live yet. Leave 🏁 titles alone when rechecking emojis.
-- 🧠 replaces 💬 once the user says **cool** (below). It replaces no other emoji, so unfinished work still shows. When rechecking
-  emojis, keep 🧠 unless the session has made changes to a repo.
-- ⭐ goes in front of the other emojis once the user says **star this chat** (`⭐ 👀 MyApp ...`; Codex: `</> ⭐ 👀 MyApp ...`). It
-  marks a chat they want to find again and says nothing about the work, so every other emoji rule still applies after it. Keep it
-  through every title change, 🪦, 🧠 and 🏁 included, until they say **unstar this chat**.
-- If you can't verify the state, leave the emoji off.
+- After the optional Codex prefix, put ⭐ and a space if starred, then one work marker and at most one chat
+  marker together. The one exception is ⏳, which can follow ✋ or 🌙 (`👀✋⏳ ...`). Example:
+  `</> ⭐ 👀🏁 MyApp · #42 · Search filters` becomes `</> ⭐ ✅🏁 MyApp · #42 · Search filters` once it's verified on staging.
+  Omit 💬 when paired with 🏁 or 🪦. Keep all other work markers.
+- `tag star` and `tag unstar` add and remove ⭐ respectively. Keep it through every other change.
+
+### Work (first applicable across all relevant changes)
+
+| Command | Marker | Meaning |
+| --- | --- | --- |
+| tag unsaved | 🚨 | Uncommitted or unpushed changes |
+| tag research | 🔬 | Recurring research |
+| tag saved | 💾 | Pushed branch awaiting a PR |
+| tag pr | 👀 | Open PR |
+| tag staging, tag live | ✅ | Verified on staging or live, or merged when no deployment is needed |
+| tag chat | 💬 | Conversation only |
+
+For example, `tag done` turns 👀 into 👀🏁 and 💬 into 🏁. A later refresh can change 👀🏁 to ✅🏁.
+
+A merge alone doesn't prove deployment. If work is merged but not yet verified on staging, or its state is unknown, omit
+the work marker and flag the gap. ✅ doesn't mean live, so say in chat whether the work is only on staging or also live.
+
+### Chat
+
+| Command | Marker | Meaning |
+| --- | --- | --- |
+| tag me | ✋ | Waiting for the user |
+| tag tomorrow | 🌙 | Resume tomorrow |
+| tag wait | ⏳ | Waiting for a reminder or external event |
+| tag done, tag cool | 🏁 | Finished here |
+| tag drop | 🪦 | Abandoned |
+| tag resume | none | Clear the chat marker |
+
+Clear ✋ when answered and 🌙 when work resumes. Use ⏳ automatically for pending check-ins over 15 minutes,
+alone or after ✋ or 🌙. Clear it when the last relevant wait ends. 🏁 and 🪦 replace it. Explicit chat tags
+replace the previous chat marker, but ⏳ stays beside ✋ or 🌙. Preserve chat markers during work refreshes.
+Clear 🏁 or 🪦 when work resumes. 📦 and 🧠 are retired: in older titles, treat 🧠 as 🏁 and recheck 📦 against
+deployment evidence. Never infer ✅ from 🏁.
+
+### Updating titles
+
 - Set the title once the topic is clear. Update it when the state changes: after a push, pull request, merge or release, and
   before ending a turn that leaves unsaved work. If the user chose the wording, change only the emoji.
 - Claude: use the claude-code-remote `set_session_title` tool. Codex: if you can’t find another way to rename the thread,
@@ -55,28 +94,17 @@ moved somewhere else, so this session is no longer needed. Do the same for both:
   session is finished too.
 - Push unsaved work to the session's own branch, never a shared one. Never delete branches or files.
 - Cancel any check-ins the session set up for itself. If there's an open pull request, ask whether to close it.
-- Change the title's emoji to 🪦, say in one line what was left and where, and stop. If the project is picked up again, go
-  back to the normal emoji.
+- Set the chat marker to 🪦, keep the work marker and star, say in one line what was left and where, and stop.
 
-## cool
+## cool, done, finished, concluded and OK
 
-**cool**, as the whole message, means the user got what they needed and the chat is over.
+When these refer to the whole chat, set the chat marker to 🏁 and keep the work marker and star.
+For conversation only, show 🏁 alone plus any star. If the user is answering a question or confirming
+a step, continue instead. If **cool** is ambiguous, check before closing.
 
-- If "cool" could be a "yes" to something you asked, check in one line before closing.
-- If the session is chat only, change the title's emoji to 🧠 and remove ✋ or 🌙. Otherwise keep the normal emoji and say what's
-  still open, if anything.
-- Reply in one line and stop. If the chat picks up again, go back to the normal emoji.
-
-## done, finished, concluded and OK
-
-Any of these, as the whole message or said about the whole chat (e.g. "this test is concluded"), means the chat was a one-off
-job that's now finished, such as a test or a script that needed to run and has run. **cool** is for a chat where the user got
-their answer.
-
-- If it could be a "yes" to something you asked, or mean that the user did a step you gave them, take it that way and carry on.
-- Otherwise change the title's emoji to 🏁 before you reply, every time, whatever it was. If there's unsaved work, push it to the
-  session's own branch first, never a shared one.
-- Reply in one line, including anything not merged or live yet, and stop. If the chat picks up again, go back to the normal emoji.
+- For **done**, **finished**, **concluded** or **OK**, first push unsaved work to the session's own branch,
+  never a shared one. Recheck the work marker afterward. **cool** alone doesn't push.
+- Reply in one line, mention any work still awaiting merge or release, and stop.
 
 ## Wrong repo
 
@@ -139,8 +167,11 @@ repo's `TODO.md`. Where these say to push, follow the repo's branch rules. If it
 - **refresh statuses**: recheck the emoji on session titles against each session's real state, not its title or summary.
   - In a session about a repo, cover that repo's sessions. In any other session, cover the ones that aren't about a repo (e.g.
     `Claude setup`, `Notion`, `Personal`). **refresh all statuses** covers both, and every repo you can reach.
-  - Cover the last 30 days, plus older ones that aren't ✅, 💬, 🧠, 🏁 or 🪦. Add an emoji where there is none.
-  - Change only the emoji, then list what changed, anything 🚨, 💾, ✋ or 🌙, and any session you couldn't check.
+  - Cover the last 30 days, including finished and dropped chats. Check legacy standalone finish markers for hidden repo
+    work. Older than that, skip any title with ✅, 💬, 🧠, 🏁 or 🪦. Add a marker where there is none and the state can be
+    verified.
+  - Change only verified markers. Keep stars, wording and independent chat status. List changes, outstanding
+    🚨, 💾, ✋, 🌙 or ⏳ items and anything inaccessible or unverified. Only claim coverage for accessible accounts.
 
 **Pull requests**
 
