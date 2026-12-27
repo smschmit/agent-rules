@@ -68,7 +68,7 @@ the work marker and flag the gap. ✅ doesn't mean live, so say in chat whether 
 | tag tomorrow | 🌙 | Resume tomorrow |
 | tag wait | ⏳ | Waiting for a reminder or external event |
 | tag done, tag cool | 🏁 | Finished here |
-| tag drop | 🪦 | Abandoned |
+| tag drop, tag nvm | 🪦 | Abandoned |
 | tag resume | none | Clear the chat marker |
 
 Clear ✋ when answered and 🌙 when work resumes. Use ⏳ automatically for pending check-ins over 15 minutes,
