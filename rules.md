@@ -123,6 +123,18 @@ a step, continue instead. If **cool** is ambiguous, check before closing.
 - After a merge, say separately whether it's merged, live and checked.
 - Never switch GitHub accounts or change a repo's settings to get around a rule.
 
+### Automatic Codex review
+
+- When you open a ready pull request, mark one ready or push to an open, ready pull request, run **codex loop**
+  without waiting to be asked. Track each pull request separately, including when working on several at once.
+- Check whether Codex has already reviewed the latest commit or a review is pending. Allow the repo's automatic
+  trigger or relay time to start. If no review starts, comment `@codex review` once. Watch for the result.
+- Fix valid findings, test, push and repeat. After every push, including a final fix or documentation change,
+  check again. Only report a pull request as clean when Codex reports no major issues on the current head commit.
+  Verify the reviewed SHA against the current head SHA. Resolved threads or a 👍 from an earlier commit don't count.
+- If you can't obtain or verify a review, report the pull request and commit as awaiting review and explain why.
+  This loop never grants permission to approve or merge.
+
 ## Instructions for the user
 
 When you give the user steps to follow, include the direct URL wherever one exists, not only a description of where to click.
@@ -180,8 +192,7 @@ Neither of these lets you approve or merge.
 - **address review [number]**: read every review, inline comment and unresolved thread. Fix the valid ones on the pull
   request's own branch, run the tests, push, and reply to each finding with what you did or why you didn't. Then ask for
   another review.
-- **codex review [number]** (or **codex loop**): get Codex to review the pull request, fix what it finds, and repeat until it's
-  clean. If Codex hasn't reviewed the latest commit, comment `@codex review`. Handle its findings as in
+- **codex review [number]** (or **codex loop**): follow **Automatic Codex review** above. Handle findings as in
   **address review**, resolve each thread, and repeat after every push until it reports nothing major. A clean result may be
   only a 👍, which sends no notification, so check for it. Ask the user only if a finding needs their decision or keeps coming
   back. Finish with what was flagged, fixed, rejected and unresolved.
