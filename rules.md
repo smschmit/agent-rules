@@ -137,6 +137,8 @@ repo's `TODO.md`. Where these say to push, follow the repo's branch rules. If it
 - **update my rules**: run `git -C ~/agent-rules pull` and tell the user whether anything changed. If the pull fails, explain why. Never overwrite local changes. In a Claude cloud session, run `~/.claude/update-rules.sh session` instead.
 - **concat**: show the full, final text of what we've been writing in one copyable block, with all edits applied. No
   commentary inside the block.
+- **insert draft**: save the latest version of the email we've been working on, with all edits applied, to the user's actual
+  email drafts, as a reply in the original thread if there is one. Give the user a direct link to the draft. Never send it.
 - **steps**: give numbered step-by-step instructions, with the exact URL for each page or setting and the buttons to click.
 - **mock**, **mocks** and **mockup**: show images of the proposed changes before building them.
 - **handoff**: write a prompt that lets a new chat do this task without seeing this one.
