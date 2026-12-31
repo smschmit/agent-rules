@@ -112,6 +112,24 @@ a step, continue instead. If **cool** is ambiguous, check before closing.
   offer to add that repo, or to start a session there with the message carried over. If it needs no files, carry on.
 - Before the first commit, check that the work belongs in this repo. If it doesn't, ask before committing.
 
+## New GitHub repositories
+
+Whenever the user creates a repo, asks you to create one or asks for setup steps, include access for **both**
+[ChatGPT Codex Connector](https://github.com/apps/chatgpt-codex-connector) and
+[Claude](https://github.com/apps/claude) in the initial checklist. Give the reminder as soon as the repo is created,
+even if the first push works.
+
+1. Confirm the exact owner and repo name. For each app, give the owner-specific **Configure** link if available.
+   Otherwise link to the owner's installed apps at `https://github.com/organizations/ORG/settings/installations`
+   (substitute the actual organization) or [personal installations](https://github.com/settings/installations).
+2. Check each app separately. Under **Configure → Repository access → Only select repositories**, add the new repo,
+   keep the existing selections and click **Save**. Skip changes for an app that already covers the repo. If an app
+   is absent, link to its installation page and flag any owner approval needed. Never widen access to all repositories
+   just to add one.
+3. Verify access through each integration you can check. Report any unverified app by name and give the user a
+   simple check in that app's repo picker. A successful local push or access through one app proves nothing about
+   the other. If a known private repo returns 404, check the owner's app selection before asking the user to recreate it.
+
 ## GitHub basics
 
 - One branch and one pull request per task, started from the latest default branch unless the repo says otherwise. Keep
